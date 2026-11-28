@@ -1,0 +1,20 @@
+:root { --bg: #e3e1dd; --ink: #2b2824; --ink-soft: rgba(43, 40, 36, .55); --accent: #c4321f; }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased }
+body { font: 700 15px/1.35 Futura, Jost, "Helvetica Neue", sans-serif; min-height: 100dvh;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) }
+.ww { font: 900 44px/1 "Playfair Display", Didot, "Bodoni 72", serif; letter-spacing: -.18em; text-align: center;
+  padding: 18px .18em 14px 0; cursor: pointer; user-select: none }
+.token { max-width: 360px; margin: 18vh auto 0; text-align: center }
+.token p { color: var(--ink-soft); margin: 16px 0 }
+.token form { display: flex; gap: 8px }
+input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--ink-soft); border-radius: 10px; background: #f2f0ed; color: var(--ink) }
+button { font: inherit; padding: 12px 18px; border: 0; border-radius: 10px; background: var(--ink); color: var(--bg) }
+.err { color: var(--accent) !important }
+.msg { text-align: center; color: var(--ink-soft); margin-top: 30vh }
+section { margin: 18px 0 }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em }
+h2 span { color: var(--ink-soft) }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px }
+figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; display: block; filter: drop-shadow(0 6px 6px rgba(0,0,0,.18)) }
+figcaption { font-size: 11px; color: var(--ink-soft); text-align: center; margin-top: 4px }
