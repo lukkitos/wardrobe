@@ -10,7 +10,7 @@ export type Item = {
   widthMm: number; heightMm: number; rev?: number; createdAt?: string
 }
 export type Catalog = {
-  schemaVersion: number; categories: string[]
+  schemaVersion: number; updatedAt?: string | null; categories: string[]
   colors: { id: string; hex: string }[]
   brands: Record<string, { name: string; logo?: string }>
   items: Item[]
@@ -39,8 +39,8 @@ export async function loadCatalog(token: string): Promise<Catalog> {
 }
 
 // Le immagini cambiano solo quando cambia rev: cache permanente per chiave path+rev.
-export async function imageUrl(path: string, rev: number, token: string): Promise<string> {
-  const key = new URL(`https://ww.local/${path}?v=${rev}`).href
+export async function imageUrl(path: string, rev: number | string, token: string): Promise<string> {
+  const key = new URL(`https://ww.local/${path}?v=${encodeURIComponent(rev)}`).href
   let cache: Cache | undefined
   try { cache = await caches.open(IMG_CACHE) } catch {}
   let res = await cache?.match(key)
